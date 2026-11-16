@@ -1,0 +1,14 @@
+Installation du labo CULINOVA - 2026-11-16 13:26
+Poste : Ubuntu natif (8 Go RAM, sans VM)
+Docker version 29.9.1, build dfc520d
+Docker Compose version v5.6.0
+API : 200
+MinIO : 200
+Keycloak : 200
+API protégée : 401
+NAME                             IMAGE                                        COMMAND                  SERVICE      CREATED         STATUS                     PORTS
+culinova-mspr-lab-api-1          culinova-mspr-lab-api                        "uvicorn app:app --h…"   api          2 minutes ago   Up 2 minutes               0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+culinova-mspr-lab-keycloak-1     quay.io/keycloak/keycloak:26.0.7             "/opt/keycloak/bin/k…"   keycloak     2 minutes ago   Up 2 minutes               8443/tcp, 0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp, 9000/tcp
+culinova-mspr-lab-minio-1        cgr.dev/chainguard/minio:latest              "/usr/bin/minio serv…"   minio        2 minutes ago   Up 2 minutes (healthy)     0.0.0.0:9000-9001->9000-9001/tcp, [::]:9000-9001->9000-9001/tcp
+culinova-mspr-lab-minio-init-1   cgr.dev/chainguard/minio-client:latest-dev   "/bin/sh -c ' mc ali…"   minio-init   2 minutes ago   Exited (0) 2 minutes ago   
+culinova-mspr-lab-postgres-1     postgres:16-alpine                           "docker-entrypoint.s…"   postgres     2 minutes ago   Up 2 minutes (healthy)     0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp
