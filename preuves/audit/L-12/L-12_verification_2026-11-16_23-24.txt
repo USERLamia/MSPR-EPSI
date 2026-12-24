@@ -1,0 +1,26 @@
+=== Vérification du constat L-12 – 2026-11-16 23:24 ===
+Dossier du labo : /home/lamia/CULINOVA/culinova-mspr-lab-distribution-v1
+Fichiers de flux trouvés : 2
+
+--- 1. Comptage de lignes dans les flux ---
+pipelines/flows/quality_checks.py:9: "served_gt_produced": """select count(*) from source.siteops_daily_activity where servings_served > servings_produced""",
+pipelines/flows/quality_checks.py:10: "negative_waste": """select count(*) from source.siteops_daily_activity where waste_kg < 0""",
+pipelines/flows/quality_checks.py:11: "unmapped_local_product": """select count(*) from source.siteops_daily_activity where product_id like 'LOC-%'""",
+pipelines/flows/quality_checks.py:12: "duplicate_gtin_master": """select count(*) from (select gtin from source.product_master where gtin<>'' group by gtin having count(*)>1) x""",
+pipelines/flows/quality_checks.py:13: "stale_supplier_contacts": """select count(*) from source.sap_supplier where contact_email is not null and active_flag=false"""
+
+--- 2. Seuil de variation ---
+
+--- 3. Effet d'un écart : arrêt ou avertissement ? ---
+Arrêts (raise) dans ces fichiers :
+Avertissements dans ces fichiers :
+
+--- 4. Tests dbt de volumétrie ---
+
+--- 5. Conclusion ---
+Date de la vérification : 16/11/2026 à 23:24
+Comptages : 5 ; seuils : 0 ; arrêts : 0
+=> L-12 CONFIRMÉ SUR LE LABO (contrôle absent) : aucun contrôle de volumétrie
+   avec seuil. Une baisse anormale du nombre de lignes passerait sans bruit.
+
+Preuve enregistrée dans : /home/lamia/Bureau/mspr/preuves/audit/L-12/L-12_verification_2026-11-16_23-24.txt

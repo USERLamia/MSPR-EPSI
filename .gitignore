@@ -1,0 +1,23 @@
+# Secrets du labo : jamais dans Git
+.env
+.env.*
+!.env.example
+coffre-cles/
+init.txt
+token-deploiement
+
+# Sauvegardes de la base
+sauvegardes-labo/
+*.dump
+*.sql.gz
+
+# Brouillons de l'éditeur
+*~
+
+# Fichiers du kit et fichiers générés
+*.env
+datasets/
+dbt/target/
+dbt/logs/
+__pycache__/
+*.log

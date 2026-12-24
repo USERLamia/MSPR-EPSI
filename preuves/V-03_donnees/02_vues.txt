@@ -1,0 +1,10 @@
+                  List of relations
+ Schema  |           Name           | Type |  Owner   
+---------+--------------------------+------+----------
+ curated | v_product_reconciliation | view | culinova
+ dbt_lab | stg_purchase_orders      | view | culinova
+ dbt_lab | stg_siteops              | view | culinova
+ mart    | v_site_daily_performance | view | culinova
+ mart    | v_supplier_spend         | view | culinova
+(5 rows)
+

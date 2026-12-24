@@ -1,0 +1,19 @@
+=== Vérification du constat L-09 – 2026-11-16 23:22 ===
+Dossier du labo : /home/lamia/CULINOVA/culinova-mspr-lab-distribution-v1
+Fichiers de flux trouvés : 2
+
+--- 1. Alertmanager dans le labo ---
+
+--- 2. Destinataires des alertes ---
+   (aucun fichier à analyser)
+
+--- 3. Points de contact Grafana ---
+
+--- 4. Conclusion ---
+Date de la vérification : 16/11/2026 à 23:22
+Alertmanager : 0 ; destinataires : 0 ; contacts Grafana : 0
+=> L-09 CONFIRMÉ (circuit absent) : sur le labo, aucune alerte n'est envoyée
+   à personne. Il n'y a ni prise en charge ni mesure du délai. Le délai de
+   38 min de la production (A6 §5) ne peut pas être suivi ni amélioré ici.
+
+Preuve enregistrée dans : /home/lamia/Bureau/mspr/preuves/audit/L-09/L-09_verification_2026-11-16_23-22.txt

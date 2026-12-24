@@ -1,0 +1,2 @@
+./api/Dockerfile:1:FROM python:3.12-slim
+./toolbox/Dockerfile:1:FROM python:3.12-slim

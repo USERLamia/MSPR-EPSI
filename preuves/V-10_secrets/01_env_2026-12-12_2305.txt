@@ -1,0 +1,30 @@
+sam. 12 déc. 2026 23:05:14 CET
+--- droits
+-rw------- 1 lamia lamia 662 nov.  16 13:15 .env
+-rw-r--r-- 1 lamia lamia 662 oct.   9 08:53 .env.example
+--- variables (valeurs masquées)
+POSTGRES_USER=****
+POSTGRES_PASSWORD=****
+POSTGRES_DB=****
+MINIO_ROOT_USER=****
+MINIO_ROOT_PASSWORD=****
+KEYCLOAK_ADMIN=****
+KEYCLOAK_ADMIN_PASSWORD=****
+GRAFANA_ADMIN_USER=****
+GRAFANA_ADMIN_PASSWORD=****
+
+API_AUTH_REQUIRED=****
+
+LEGACYBUY_USER=****
+LEGACYBUY_PASSWORD=****
+--- .env ignoré par git ?
+.gitignore:1:.env	.env
+--- .env suivi par git ?
+.env.example
+--- secrets en dur dans compose
+82:      KEYCLOAK_USERINFO_URL: http://keycloak:8080/realms/CULINOVA-LAB/protocol/openid-connect/userinfo
+94:  keycloak:
+95:    image: quay.io/keycloak/keycloak:26.0.7
+107:      - ./keycloak/realm-export.json:/opt/keycloak/data/import/realm-export.json:ro
+108:      - keycloakdata:/opt/keycloak/data
+224:  keycloakdata:

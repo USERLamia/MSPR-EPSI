@@ -1,0 +1,48 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Flux de données U1 – Reporting Achats" id="flux-u1">
+    <mxGraphModel dx="1400" dy="800" grid="1" gridSize="10" guides="1" page="1" pageScale="1" pageWidth="1400" pageHeight="760" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="titre" value="&lt;b&gt;Flux de données – usage U1 (reporting Achats)&lt;/b&gt;" style="text;html=1;fontSize=18;align=left;" vertex="1" parent="1"><mxGeometry x="20" y="10" width="700" height="30" as="geometry"/></mxCell>
+
+        <mxCell id="zsrc" value="Sources" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=none;strokeColor=#999999;verticalAlign=top;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="20" y="60" width="190" height="330" as="geometry"/></mxCell>
+        <mxCell id="sap" value="&lt;b&gt;SAP&lt;/b&gt;&lt;br&gt;fournisseurs, commandes" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="40" y="100" width="150" height="60" as="geometry"/></mxCell>
+        <mxCell id="sh" value="&lt;b&gt;SupplierHub&lt;/b&gt;&lt;br&gt;catalogue, prix" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="40" y="200" width="150" height="60" as="geometry"/></mxCell>
+        <mxCell id="pm" value="&lt;b&gt;Product Master&lt;/b&gt;&lt;br&gt;référentiel produit" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="40" y="300" width="150" height="60" as="geometry"/></mxCell>
+
+        <mxCell id="prefect" value="&lt;b&gt;Ingestion (Prefect)&lt;/b&gt;&lt;br&gt;dépôt en raw&lt;br&gt;+ identifiant de lot" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1"><mxGeometry x="270" y="190" width="150" height="80" as="geometry"/></mxCell>
+        <mxCell id="raw" value="&lt;b&gt;Zone raw&lt;/b&gt;&lt;br&gt;données brutes,&lt;br&gt;rien n'est écrasé" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=12;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1"><mxGeometry x="470" y="180" width="130" height="100" as="geometry"/></mxCell>
+        <mxCell id="porte" value="&lt;b&gt;Contrôle&lt;br&gt;avant curated&lt;/b&gt;&lt;br&gt;tests bloquants" style="rhombus;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1"><mxGeometry x="640" y="160" width="160" height="140" as="geometry"/></mxCell>
+        <mxCell id="curated" value="&lt;b&gt;Zone curated&lt;/b&gt;&lt;br&gt;données validées" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=12;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="850" y="180" width="130" height="100" as="geometry"/></mxCell>
+        <mxCell id="dbt" value="&lt;b&gt;dbt&lt;/b&gt;&lt;br&gt;F-05 nettoyage&lt;br&gt;F-06 Data Mart" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1"><mxGeometry x="1020" y="190" width="130" height="80" as="geometry"/></mxCell>
+        <mxCell id="mart" value="&lt;b&gt;Data Mart Achats&lt;/b&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=12;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="1190" y="190" width="130" height="80" as="geometry"/></mxCell>
+        <mxCell id="metabase" value="&lt;b&gt;Metabase&lt;/b&gt;&lt;br&gt;tableau de bord des acheteurs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1"><mxGeometry x="1190" y="70" width="150" height="60" as="geometry"/></mxCell>
+        <mxCell id="api" value="&lt;b&gt;API&lt;/b&gt;&lt;br&gt;avec jeton Keycloak (T-01 : 401 sans jeton)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1"><mxGeometry x="1190" y="320" width="150" height="70" as="geometry"/></mxCell>
+        <mxCell id="rejet" value="&lt;b&gt;Lot bloqué&lt;/b&gt;&lt;br&gt;reste en raw, alerte envoyée" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;dashed=1;" vertex="1" parent="1"><mxGeometry x="645" y="350" width="150" height="60" as="geometry"/></mxCell>
+
+        <mxCell id="e1" value="F-01" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="sap" target="prefect"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" value="F-02" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="sh" target="prefect"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" value="F-04" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;fontSize=10;" edge="1" parent="1" source="pm" target="prefect"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" style="endArrow=classic;html=1;" edge="1" parent="1" source="prefect" target="raw"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" style="endArrow=classic;html=1;" edge="1" parent="1" source="raw" target="porte"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e6" value="OK" style="endArrow=classic;html=1;strokeColor=#82b366;fontStyle=1;" edge="1" parent="1" source="porte" target="curated"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e7" value="KO" style="endArrow=classic;html=1;strokeColor=#b85450;fontStyle=1;" edge="1" parent="1" source="porte" target="rejet"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e8" style="endArrow=classic;html=1;fontSize=10;" edge="1" parent="1" source="curated" target="dbt"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e9" style="endArrow=classic;html=1;" edge="1" parent="1" source="dbt" target="mart"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e10" style="endArrow=classic;html=1;" edge="1" parent="1" source="mart" target="metabase"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e11" style="endArrow=classic;html=1;" edge="1" parent="1" source="mart" target="api"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="ctrl" value="&lt;b&gt;Contrôles à la porte&lt;/b&gt; : volume avec seuil bloquant (C-34) · unicité des GTIN (C-29, C-31) · présence du GTIN, une ligne = une clé (C-44, C-43) · un seul prix actif par date (C-42) · dbt ne lit que curated (C-40) · unicité de product_master_id, T-04 (C-37, C-40) · cohérence conditionnement et allergènes (C-02, C-03, règles dans le L3)" style="text;html=1;whiteSpace=wrap;fontSize=11;align=left;verticalAlign=top;fillColor=#fff8f8;strokeColor=#b85450;spacing=6;" vertex="1" parent="1"><mxGeometry x="420" y="430" width="440" height="95" as="geometry"/></mxCell>
+        <mxCell id="ctrlLink" style="endArrow=none;dashed=1;html=1;strokeColor=#b85450;" edge="1" parent="1" source="ctrl" target="rejet"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="zprot" value="Protections autour de la chaîne (construites dans le démonstrateur)" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=none;strokeColor=#999999;verticalAlign=top;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="20" y="550" width="1320" height="170" as="geometry"/></mxCell>
+        <mxCell id="graf" value="&lt;b&gt;Grafana + Prometheus&lt;/b&gt;&lt;br&gt;alerte si moins de 135 000 lignes (T-11)&lt;br&gt;alerte si un service s'arrête (T-12)&lt;br&gt;mail vers l'astreinte" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1"><mxGeometry x="60" y="590" width="300" height="100" as="geometry"/></mxCell>
+        <mxCell id="bao" value="&lt;b&gt;OpenBao&lt;/b&gt;&lt;br&gt;mots de passe dans un coffre,&lt;br&gt;chaque service lit le sien,&lt;br&gt;journal d'audit (T-13)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1"><mxGeometry x="530" y="590" width="300" height="100" as="geometry"/></mxCell>
+        <mxCell id="bkp" value="&lt;b&gt;Sauvegarde quotidienne&lt;/b&gt;&lt;br&gt;pg_dumpall à 12 h 30 + sha256,&lt;br&gt;restauration testée en 8 s (T-14)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1"><mxGeometry x="1000" y="590" width="300" height="100" as="geometry"/></mxCell>
+        <mxCell id="g1" value="surveille" style="endArrow=classic;dashed=1;html=1;strokeColor=#d79b00;fontSize=10;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="graf" target="raw"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="b1" value="sauvegarde des bases" style="endArrow=classic;dashed=1;html=1;strokeColor=#d79b00;fontSize=10;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="bkp" target="curated"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

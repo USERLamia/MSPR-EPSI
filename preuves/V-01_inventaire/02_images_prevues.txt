@@ -1,0 +1,13 @@
+grafana/grafana:11.2.0
+cgr.dev/chainguard/minio:latest
+postgres:16-alpine
+grafana/promtail:3.2.0
+culinova-mspr-lab-api
+quay.io/keycloak/keycloak:26.0.7
+cgr.dev/chainguard/minio-client:latest-dev
+grafana/loki:3.2.0
+metabase/metabase:v0.50.32
+aquasec/trivy:0.57.1
+culinova-mspr-lab-prefect
+culinova-mspr-lab-toolbox
+prom/prometheus:v2.54.1

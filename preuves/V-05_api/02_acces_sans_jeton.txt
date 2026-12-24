@@ -1,0 +1,5 @@
+/health : 200
+/metrics : 200
+/api/products : 401
+/api/suppliers : 401
+/api/siteops/S-0048 : 401

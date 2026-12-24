@@ -1,0 +1,47 @@
+                Table "source.sap_supplier"
+     Column      |  Type   | Collation | Nullable | Default 
+-----------------+---------+-----------+----------+---------
+ sap_supplier_id | text    |           | not null | 
+ vat_number      | text    |           |          | 
+ supplier_name   | text    |           |          | 
+ country         | text    |           |          | 
+ contact_email   | text    |           |          | 
+ active_flag     | boolean |           |          | 
+ last_order_date | date    |           |          | 
+Indexes:
+    "sap_supplier_pkey" PRIMARY KEY, btree (sap_supplier_id)
+
+                Table "source.supplierhub_catalog"
+     Column      |     Type      | Collation | Nullable | Default 
+-----------------+---------------+-----------+----------+---------
+ supplierhub_id  | text          |           |          | 
+ supplier_sku    | text          |           |          | 
+ sap_supplier_id | text          |           |          | 
+ gtin            | text          |           |          | 
+ product_name    | text          |           |          | 
+ uom             | text          |           |          | 
+ pack_size       | integer       |           |          | 
+ allergens       | text          |           |          | 
+ active_flag     | boolean       |           |          | 
+ last_update     | date          |           |          | 
+ unit_price      | numeric(12,2) |           |          | 
+Indexes:
+    "idx_catalog_gtin" btree (gtin)
+
+                 Table "source.purchase_order_line"
+      Column       |     Type      | Collation | Nullable | Default 
+-------------------+---------------+-----------+----------+---------
+ purchase_order_id | text          |           |          | 
+ line_no           | integer       |           |          | 
+ order_date        | date          |           |          | 
+ sap_supplier_id   | text          |           |          | 
+ sap_material_id   | text          |           |          | 
+ quantity          | numeric       |           |          | 
+ uom               | text          |           |          | 
+ unit_price        | numeric(12,2) |           |          | 
+ currency          | text          |           |          | 
+ site_id           | text          |           |          | 
+Indexes:
+    "idx_po_material" btree (sap_material_id)
+    "idx_po_supplier_date" btree (sap_supplier_id, order_date)
+

@@ -1,0 +1,17 @@
+# Sources de données ajoutées pour les alertes du TP.
+apiVersion: 1
+datasources:
+  - name: TP-Postgres
+    uid: tp-postgres
+    type: grafana-postgresql-datasource
+    url: postgres:5432
+    user: grafana_lecture
+    jsonData:
+      database: ${GRAFANA_PG_DB}
+      sslmode: disable
+    secureJsonData:
+      password: ${GRAFANA_PG_PASSWORD}
+  - name: TP-Prometheus
+    uid: tp-prometheus
+    type: prometheus
+    url: http://prometheus:9090

@@ -1,0 +1,19 @@
+=== Vérification du constat L-07 – 2026-11-16 23:19 ===
+Dossier du labo : /home/lamia/CULINOVA/culinova-mspr-lab-distribution-v1
+Fichiers de flux trouvés : 2
+
+--- 1. Détail des règles d'alerte ---
+Nombre de règles : 1
+ - Alerte : CulinovaApiNoTraffic
+      severity: warning
+      summary: "Aucun trafic observé sur l'API CULINOVA"
+      description: "Règle technique initiale à confronter aux besoins de service."
+
+--- 2. Une alerte cite-t-elle le flux ou le reporting ? ---
+
+--- 3. Conclusion ---
+Date de la vérification : 16/11/2026 à 23:19
+=> L-07 CONFIRMÉ SUR LE LABO : aucune alerte ne dit quel flux ou quel
+   reporting est touché. La personne d'astreinte doit chercher elle-même.
+
+Preuve enregistrée dans : /home/lamia/Bureau/mspr/preuves/audit/L-07/L-07_verification_2026-11-16_23-19.txt

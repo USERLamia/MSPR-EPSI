@@ -1,0 +1,38 @@
+6:    profiles: ["core"]
+7-    env_file: .env
+--
+29:    profiles: ["core"]
+30-    command: server /data --console-address ":9001"
+--
+50:    profiles: ["core"]
+51-    depends_on:
+--
+77:    profiles: ["core"]
+78-    env_file: .env
+--
+96:    profiles: ["identity"]
+97-    command: start-dev --import-realm
+--
+115:    profiles: ["orchestration"]
+116-    command: prefect server start --host 0.0.0.0
+--
+130:    profiles: ["tools"]
+131-    env_file: .env
+--
+145:    profiles: ["bi"]
+146-    volumes:
+--
+155:    profiles: ["observability"]
+156-    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=7d"]
+--
+168:    profiles: ["observability"]
+169-    command: -config.file=/etc/loki/local-config.yaml
+--
+180:    profiles: ["observability"]
+181-    command: -config.file=/etc/promtail/config.yml
+--
+190:    profiles: ["observability"]
+191-    env_file: .env
+--
+210:    profiles: ["security"]
+211-    entrypoint: ["trivy"]

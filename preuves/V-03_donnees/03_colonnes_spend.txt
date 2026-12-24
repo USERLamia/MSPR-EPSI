@@ -1,0 +1,16 @@
+                   View "mart.v_supplier_spend"
+     Column      |     Type      | Collation | Nullable | Default 
+-----------------+---------------+-----------+----------+---------
+ sap_supplier_id | text          |           |          | 
+ order_month     | date          |           |          | 
+ spend_eur       | numeric(14,2) |           |          | 
+ lines           | bigint        |           |          | 
+
+            Table "dbt_lab.mart_supplier_spend"
+     Column      |  Type   | Collation | Nullable | Default 
+-----------------+---------+-----------+----------+---------
+ sap_supplier_id | text    |           |          | 
+ order_month     | date    |           |          | 
+ spend_eur       | numeric |           |          | 
+ lines           | bigint  |           |          | 
+

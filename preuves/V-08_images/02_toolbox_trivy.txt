@@ -1,0 +1,27 @@
+127:  toolbox:
+128-    build:
+129-      context: ./toolbox
+130-    profiles: ["tools"]
+131-    env_file: .env
+132-    environment:
+133-      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+134-      PREFECT_API_URL: http://prefect:4200/api
+135-      MINIO_ENDPOINT: minio:9000
+136-      MINIO_ACCESS_KEY: ${MINIO_ROOT_USER}
+137-      MINIO_SECRET_KEY: ${MINIO_ROOT_PASSWORD}
+138-    working_dir: /workspace
+139-    volumes:
+--
+208:  trivy:
+209-    image: aquasec/trivy:0.57.1
+210-    profiles: ["security"]
+211-    entrypoint: ["trivy"]
+212-    volumes:
+213-      - ./:/workspace:ro
+214-      - trivycache:/root/.cache/trivy
+215-    working_dir: /workspace
+216-    networks: [labnet]
+217-
+218-networks:
+219-  labnet:
+220-

@@ -1,0 +1,25 @@
+=== Vérification du constat L-04 – 2026-11-16 23:30 ===
+Dossier du labo : /home/lamia/CULINOVA/culinova-mspr-lab-distribution-v1
+Fichiers de flux trouvés : 2
+
+--- 1. Durée maximale (timeout) prévue dans les flux ---
+Durée maximale d'un flux ou d'une tâche (timeout_seconds) :
+Pour information, délais d'attente de requêtes (pas une durée de traitement) :
+pipelines/flows/siteops_ingest.py:13:    r=requests.get(f"{API}/api/siteops/{site_id}?days=30",timeout=15)
+=> 0 réglage(s) de durée maximale
+
+--- 2. Alerte sur la durée des traitements ---
+=> 0 règle(s) sur la durée
+
+--- 3. Durée des dernières exécutions (Prefect, en direct) ---
+ - azure-owl | FAILED | 0.2 min
+ - swinging-bettong | COMPLETED | 0.0 min
+   Durée max : 0.2 min ; médiane : 0.2 min
+
+--- 4. Conclusion ---
+Date de la vérification : 16/11/2026 à 23:30
+=> L-04 CONFIRMÉ (moyen de contrôle absent) : aucune durée maximale et
+   aucune alerte. Un traitement trop long (132 min pour F-01, A6 §5)
+   n'est ni arrêté ni signalé.
+
+Preuve enregistrée dans : /home/lamia/Bureau/mspr/preuves/audit/L-04/L-04_verification_2026-11-16_23-30.txt

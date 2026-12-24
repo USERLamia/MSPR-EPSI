@@ -1,0 +1,38 @@
+backups/:
+total 8
+drwxrwxr-x 3 lamia lamia 4096 oct.   8 18:24 minio_snapshot
+-rw-r--r-- 1 lamia lamia  438 oct.   2 16:49 postgres_baseline.sql
+
+backups/minio_snapshot:
+total 8
+drwxrwxr-x 2 lamia lamia 4096 oct.   8 18:24 curated_reference
+-rw-r--r-- 1 lamia lamia  225 oct.   2 16:49 manifest.json
+
+backups/minio_snapshot/curated_reference:
+total 952
+-rw-r--r-- 1 lamia lamia 971362 oct.   2 16:49 product_master.csv
+
+datasets/:
+total 12
+drwxrwxr-x 2 lamia lamia 4096 oct.   8 18:24 previa
+drwxrwxr-x 2 lamia lamia 4096 oct.   8 18:24 reference
+drwxrwxr-x 2 lamia lamia 4096 oct.   8 18:24 source
+
+datasets/previa:
+total 3212
+-rw-r--r-- 1 lamia lamia 3286236 oct.   2 16:49 previa_predictions.csv
+
+datasets/reference:
+total 2380
+-rw-r--r-- 1 lamia lamia 1416073 oct.   2 16:49 calendar_events.csv
+-rw-r--r-- 1 lamia lamia  971362 oct.   2 16:49 product_master.csv
+-rw-r--r-- 1 lamia lamia   43551 oct.   2 16:49 site_reference.csv
+
+datasets/source:
+total 48956
+-rw-r--r-- 1 lamia lamia 20126141 oct.   2 16:49 legacybuy_history.csv
+-rw-r--r-- 1 lamia lamia  9523795 oct.   2 16:49 purchase_order_line.csv
+-rw-r--r-- 1 lamia lamia   730698 oct.   2 16:49 sap_material.csv
+-rw-r--r-- 1 lamia lamia    58615 oct.   2 16:49 sap_supplier.csv
+-rw-r--r-- 1 lamia lamia 17510704 oct.   2 16:49 siteops_daily_activity.csv
+-rw-r--r-- 1 lamia lamia  2163232 oct.   2 16:49 supplierhub_catalog.csv

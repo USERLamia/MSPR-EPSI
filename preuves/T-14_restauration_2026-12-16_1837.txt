@@ -1,0 +1,12 @@
+== Sauvegarde testée : /home/lamia/sauvegardes-labo/pg_dumpall_2026-12-16_1836.sql.gz
+== 1. Le fichier est-il intact ?
+/home/lamia/sauvegardes-labo/pg_dumpall_2026-12-16_1836.sql.gz: Réussi
+== 2. Restauration dans une base vide (conteneur restore-test)
+   Durée de la restauration : 6 secondes (objectif RTO : 4 h)
+   Erreurs pendant la restauration : 0 (voir /tmp/restauration.log)
+== 3. Bases présentes après restauration
+culinova
+postgres
+== 4. Comparaison du nombre de lignes, table par table (base culinova)
+   Tables comptées : 12
+   RÉSULTAT : 0 différence. La restauration est complète.

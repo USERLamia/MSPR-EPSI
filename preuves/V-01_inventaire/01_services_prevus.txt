@@ -1,0 +1,13 @@
+postgres
+api
+keycloak
+minio
+minio-init
+prefect
+promtail
+toolbox
+trivy
+loki
+prometheus
+grafana
+metabase

@@ -1,0 +1,65 @@
+=== Vérification du constat L-10 – 2026-11-16 23:23 ===
+Dossier du labo : /home/lamia/CULINOVA/culinova-mspr-lab-distribution-v1
+Fichiers de flux trouvés : 2
+
+--- 1. Services définis dans docker compose ---
+ - postgres
+ - minio
+ - minio-init
+ - api
+ - keycloak
+ - prefect
+ - toolbox
+ - metabase
+ - prometheus
+ - loki
+ - promtail
+ - grafana
+ - trivy
+=> 13 service(s)
+
+--- 2. Services présents dans la documentation ---
+ - postgres : documenté
+ - minio : documenté
+ - minio-init : documenté
+ - api : documenté
+ - keycloak : documenté
+ - prefect : documenté
+ - toolbox : documenté
+ - metabase : documenté
+ - prometheus : documenté
+ - loki : documenté
+ - promtail : documenté
+ - grafana : documenté
+ - trivy : documenté
+
+--- 2b. Services présents sur le schéma d'architecture (docs/*.mmd) ---
+ - postgres : sur le schéma
+ - minio : sur le schéma
+ - minio-init : ABSENT du schéma
+ - api : sur le schéma
+ - keycloak : sur le schéma
+ - prefect : sur le schéma
+ - toolbox : ABSENT du schéma
+ - metabase : sur le schéma
+ - prometheus : sur le schéma
+ - loki : sur le schéma
+ - promtail : ABSENT du schéma
+ - grafana : sur le schéma
+ - trivy : ABSENT du schéma
+
+--- 3. Dates de mise à jour ---
+Compose        : 2026-10-09 08:42
+Doc docs/guide-apprenant-technique.md : 2026-10-09 09:09
+Doc security/README.md : 2026-10-09 09:11
+Doc README.md : 2026-10-09 09:06
+Doc previa/governance_notes.md : 2026-10-02 16:49
+Doc previa/model_card_partial.md : 2026-10-02 16:49
+
+--- 4. Conclusion ---
+Date de la vérification : 16/11/2026 à 23:23
+=> L-10 CONFIRMÉ SUR LE LABO : 4 service(s) du compose manquent sur le
+   schéma d'architecture (docs/architecture-lab.mmd). Le schéma ne montre
+   pas tout ce qui tourne, comme la cartographie de 6 mois en production (A2 §6).
+
+Preuve enregistrée dans : /home/lamia/Bureau/mspr/preuves/audit/L-10/L-10_verification_2026-11-16_23-23.txt

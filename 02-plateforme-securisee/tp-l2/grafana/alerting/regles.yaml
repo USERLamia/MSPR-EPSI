@@ -1,0 +1,78 @@
+# Deux règles d'alerte (action A-04, constats C-16 et C-32, risque R-03).
+apiVersion: 1
+groups:
+  - orgId: 1
+    name: reporting-achats
+    folder: TP-L2
+    interval: 1m
+    rules:
+      - uid: achats-completude
+        title: Données Achats incomplètes
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange:
+              from: 600
+              to: 0
+            datasourceUid: tp-postgres
+            model:
+              refId: A
+              editorMode: code
+              format: table
+              rawQuery: true
+              rawSql: SELECT count(*)::float AS lignes FROM source.purchase_order_line   # À ADAPTER : schéma et table
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: A
+              conditions:
+                - evaluator:
+                    type: lt
+                    params:
+                      - 135000   # À ADAPTER : le seuil (90 % du nombre de lignes normal)
+        noDataState: Alerting
+        execErrState: Alerting
+        for: 1m
+        labels:
+          severite: critique
+          flux: F-01 SAP vers Data Lake
+          rapport: Reporting Achats du matin
+        annotations:
+          summary: Les commandes Achats sont incomplètes
+          description: Moins de lignes que prévu dans purchase_order_line. Ne pas utiliser le reporting. Vérifier le flux F-01, puis relancer le chargement.
+      - uid: labo-service-arrete
+        title: Service du labo arrêté
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange:
+              from: 300
+              to: 0
+            datasourceUid: tp-prometheus
+            model:
+              refId: A
+              expr: up
+              instant: true
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: A
+              conditions:
+                - evaluator:
+                    type: lt
+                    params:
+                      - 1
+        noDataState: Alerting
+        execErrState: Alerting
+        for: 1m
+        labels:
+          severite: critique
+          flux: tous
+          rapport: Reporting Achats du matin
+        annotations:
+          summary: "Un service surveillé ne répond plus : {{ $labels.job }}"
+          description: Redémarrer le service, puis vérifier que le reporting est à jour.

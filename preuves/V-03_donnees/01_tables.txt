@@ -1,0 +1,17 @@
+                                              List of relations
+ Schema  |          Name          | Type  |  Owner   | Persistence | Access method |    Size    | Description 
+---------+------------------------+-------+----------+-------------+---------------+------------+-------------
+ audit   | lab_events             | table | culinova | permanent   | heap          | 8192 bytes | 
+ dbt_lab | mart_supplier_spend    | table | culinova | permanent   | heap          | 392 kB     | 
+ source  | calendar_events        | table | culinova | permanent   | heap          | 1792 kB    | 
+ source  | legacybuy_history      | table | culinova | permanent   | heap          | 27 MB      | 
+ source  | previa_predictions     | table | culinova | permanent   | heap          | 4480 kB    | 
+ source  | product_master         | table | culinova | permanent   | heap          | 1256 kB    | 
+ source  | purchase_order_line    | table | culinova | permanent   | heap          | 14 MB      | 
+ source  | sap_material           | table | culinova | permanent   | heap          | 1008 kB    | 
+ source  | sap_supplier           | table | culinova | permanent   | heap          | 104 kB     | 
+ source  | site_reference         | table | culinova | permanent   | heap          | 120 kB     | 
+ source  | siteops_daily_activity | table | culinova | permanent   | heap          | 21 MB      | 
+ source  | supplierhub_catalog    | table | culinova | permanent   | heap          | 2792 kB    | 
+(12 rows)
+

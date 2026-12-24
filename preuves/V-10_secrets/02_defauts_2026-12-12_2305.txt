@@ -1,0 +1,8 @@
+sam. 12 déc. 2026 23:05:48 CET
+--- .env identique à l'exemple ?
+OUI, identique
+--- lignes identiques
+18
+--- secrets dans realm-export.json
+      7 "password"
+      7 "value"

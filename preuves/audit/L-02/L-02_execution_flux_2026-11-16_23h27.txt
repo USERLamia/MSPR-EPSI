@@ -1,0 +1,141 @@
+Sortie terminal de Lamia – 16/11/2026 vers 23:27 (heure de Paris ; les heures du journal sont en UTC)
+Commandes : ./scripts/run-quality.sh puis docker compose --profile tools run --rm toolbox python pipelines/flows/siteops_ingest.py
+========================================================================
+Container culinova-mspr-lab-toolbox-run-d6bef5b94613 Created 
+
+Prefect collects anonymous usage data to improve the product.
+To opt out: set PREFECT_SERVER_ANALYTICS_ENABLED=false on the server, or DO_NOT_TRACK=1 in the client.
+Learn more: https://www.prefect.io/docs/concepts/telemetry
+
+22:27:33.461 | INFO    | Flow run 'swinging-bettong' - Beginning flow run 'swinging-bettong' for flow 'quality-checks-lab'
+22:27:33.494 | INFO    | Flow run 'swinging-bettong' - View at http://prefect:4200/runs/flow-run/df5c39fd-29f4-481b-9dd7-1be558d9ad55
+22:27:33.816 | INFO    | Task run 'run_checks-dda' - Finished in state Completed()
+22:27:33.858 | INFO    | Flow run 'swinging-bettong' - Finished in state Completed()
+{'served_gt_produced': 50, 'negative_waste': 35, 'unmapped_local_product': 159, 'duplicate_gtin_master': 1, 'stale_supplier_contacts': 20}
+lamia@lamia-Latitude-7290:~/CULINOVA/culinova-mspr-lab-distribution-v1$ docker compose --profile tools run --rm toolbox python pipelines/flows/siteops_ingest.py
+Container culinova-mspr-lab-toolbox-run-f7e3c39b6f73 Creating 
+Container culinova-mspr-lab-toolbox-run-f7e3c39b6f73 Created 
+
+Prefect collects anonymous usage data to improve the product.
+To opt out: set PREFECT_SERVER_ANALYTICS_ENABLED=false on the server, or DO_NOT_TRACK=1 in the client.
+Learn more: https://www.prefect.io/docs/concepts/telemetry
+
+22:27:59.664 | INFO    | Flow run 'azure-owl' - Beginning flow run 'azure-owl' for flow 'siteops-ingest-lab'
+22:27:59.677 | INFO    | Flow run 'azure-owl' - View at http://prefect:4200/runs/flow-run/e646102b-02e9-43c6-a990-168700e0ec7f
+22:27:59.722 | INFO    | Task run 'extract-428' - Task run failed with exception: HTTPError('401 Client Error: Unauthorized for url: http://api:8000/api/siteops/S-0048?days=30') - Retry 1/2 will start 5 second(s) from now
+22:28:04.741 | INFO    | Task run 'extract-428' - Task run failed with exception: HTTPError('401 Client Error: Unauthorized for url: http://api:8000/api/siteops/S-0048?days=30') - Retry 2/2 will start 5 second(s) from now
+22:28:09.756 | ERROR   | Task run 'extract-428' - Task run failed with exception: HTTPError('401 Client Error: Unauthorized for url: http://api:8000/api/siteops/S-0048?days=30') - Retries are exhausted
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/prefect/task_engine.py", line 1072, in run_context
+    yield self
+  File "/usr/local/lib/python3.12/site-packages/prefect/task_engine.py", line 1777, in run_task_sync
+    engine.call_task_fn(txn)
+  File "/usr/local/lib/python3.12/site-packages/prefect/task_engine.py", line 1093, in call_task_fn
+    result = call_with_parameters(self.task.fn, parameters)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/prefect/utilities/callables/__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/pipelines/flows/siteops_ingest.py", line 14, in extract
+    r.raise_for_status()
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 401 Client Error: Unauthorized for url: http://api:8000/api/siteops/S-0048?days=30
+22:28:09.781 | ERROR   | Task run 'extract-428' - Finished in state Failed('Task run encountered an exception HTTPError: 401 Client Error: Unauthorized for url: http://api:8000/api/siteops/S-0048?days=30')
+22:28:09.789 | ERROR   | Flow run 'azure-owl' - Encountered exception during execution: HTTPError('401 Client Error: Unauthorized for url: http://api:8000/api/siteops/S-0048?days=30')
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/prefect/flow_engine.py", line 1372, in run_context
+    yield self
+  File "/usr/local/lib/python3.12/site-packages/prefect/flow_engine.py", line 2173, in run_flow_sync
+    engine.call_flow_fn()
+  File "/usr/local/lib/python3.12/site-packages/prefect/flow_engine.py", line 1394, in call_flow_fn
+    result = call_with_parameters(self.flow.fn, self.parameters)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/prefect/utilities/callables/__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/pipelines/flows/siteops_ingest.py", line 30, in main
+    rows=extract(site_id)
+         ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/prefect/tasks.py", line 1240, in __call__
+    return run_task(
+           ^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/prefect/task_engine.py", line 2054, in run_task
+    return run_task_sync(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/prefect/task_engine.py", line 1780, in run_task_sync
+    return engine.state if return_type == "state" else engine.result()
+                                                       ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/prefect/task_engine.py", line 636, in result
+    raise self._raised
+  File "/usr/local/lib/python3.12/site-packages/prefect/task_engine.py", line 1072, in run_context
+    yield self
+  File "/usr/local/lib/python3.12/site-packages/prefect/task_engine.py", line 1777, in run_task_sync
+    engine.call_task_fn(txn)
+  File "/usr/local/lib/python3.12/site-packages/prefect/task_engine.py", line 1093, in call_task_fn
+    result = call_with_parameters(self.task.fn, parameters)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/prefect/utilities/callables/__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/pipelines/flows/siteops_ingest.py", line 14, in extract
+    r.raise_for_status()
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 401 Client Error: Unauthorized for url: http://api:8000/api/siteops/S-0048?days=30
+22:28:09.926 | INFO    | Flow run 'azure-owl' - Finished in state Failed('Flow run encountered an exception: HTTPError: 401 Client Error: Unauthorized for url: http://api:8000/api/siteops/S-0048?days=30')
+Traceback (most recent call last):
+  File "/workspace/pipelines/flows/siteops_ingest.py", line 34, in <module>
+    main()
+  File "/usr/local/lib/python3.12/site-packages/prefect/flows.py", line 1912, in __call__
+    return run_flow(
+           ^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/prefect/flow_engine.py", line 2332, in run_flow
+    ret_val = run_flow_sync(**kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/prefect/flow_engine.py", line 2175, in run_flow_sync
+    return engine.state if return_type == "state" else engine.result()
+                                                       ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/prefect/flow_engine.py", line 817, in result
+    raise self._raised
+  File "/usr/local/lib/python3.12/site-packages/prefect/flow_engine.py", line 1372, in run_context
+    yield self
+  File "/usr/local/lib/python3.12/site-packages/prefect/flow_engine.py", line 2173, in run_flow_sync
+    engine.call_flow_fn()
+  File "/usr/local/lib/python3.12/site-packages/prefect/flow_engine.py", line 1394, in call_flow_fn
+    result = call_with_parameters(self.flow.fn, self.parameters)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/prefect/utilities/callables/__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/pipelines/flows/siteops_ingest.py", line 30, in main
+    rows=extract(site_id)
+         ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/prefect/tasks.py", line 1240, in __call__
+    return run_task(
+           ^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/prefect/task_engine.py", line 2054, in run_task
+    return run_task_sync(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/prefect/task_engine.py", line 1780, in run_task_sync
+    return engine.state if return_type == "state" else engine.result()
+                                                       ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/prefect/task_engine.py", line 636, in result
+    raise self._raised
+  File "/usr/local/lib/python3.12/site-packages/prefect/task_engine.py", line 1072, in run_context
+    yield self
+  File "/usr/local/lib/python3.12/site-packages/prefect/task_engine.py", line 1777, in run_task_sync
+    engine.call_task_fn(txn)
+  File "/usr/local/lib/python3.12/site-packages/prefect/task_engine.py", line 1093, in call_task_fn
+    result = call_with_parameters(self.task.fn, parameters)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/prefect/utilities/callables/__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/pipelines/flows/siteops_ingest.py", line 14, in extract
+    r.raise_for_status()
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 401 Client Error: Unauthorized for url: http://api:8000/api/siteops/S-0048?days=30
+
+lamia@lamia-Latitude-7290:~/CULINOVA/culinova-mspr-lab-distribution-v1$ 

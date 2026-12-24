@@ -1,0 +1,5 @@
+ lignes_differentes 
+--------------------
+                  0
+(1 row)
+

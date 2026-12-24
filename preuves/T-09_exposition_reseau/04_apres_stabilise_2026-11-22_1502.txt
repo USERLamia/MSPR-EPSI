@@ -1,0 +1,14 @@
+dim. 22 nov. 2026 15:02:30 CET
+IP réseau : 10.188.16.71
+NAME                           IMAGE                              COMMAND                  SERVICE    CREATED              STATUS                        PORTS
+culinova-mspr-lab-api-1        culinova-mspr-lab-api              "uvicorn app:app --h…"   api        About a minute ago   Up About a minute             127.0.0.1:8000->8000/tcp
+culinova-mspr-lab-keycloak-1   quay.io/keycloak/keycloak:26.0.7   "/opt/keycloak/bin/k…"   keycloak   About a minute ago   Up About a minute             8443/tcp, 127.0.0.1:8080->8080/tcp, 9000/tcp
+culinova-mspr-lab-minio-1      cgr.dev/chainguard/minio:latest    "/usr/bin/minio serv…"   minio      About a minute ago   Up About a minute (healthy)   127.0.0.1:9000-9001->9000-9001/tcp
+culinova-mspr-lab-postgres-1   postgres:16-alpine                 "docker-entrypoint.s…"   postgres   About a minute ago   Up About a minute (healthy)   127.0.0.1:5432->5432/tcp
+port 8000 via IP réseau : 000
+port 8080 via IP réseau : 000
+port 9001 via IP réseau : 000
+API locale : 200
+API protégée : 401
+MinIO local : 200
+Keycloak local : 200

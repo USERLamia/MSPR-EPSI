@@ -1,0 +1,44 @@
+== 1. Un fichier compose.override.yaml existe déjà ?
+ls: impossible d'accéder à 'compose.override.yaml': Aucun fichier ou dossier de ce nom
+== 2. Variables de mots de passe dans .env.example (noms seulement)
+POSTGRES_USER=
+POSTGRES_PASSWORD=
+POSTGRES_DB=
+MINIO_ROOT_USER=
+MINIO_ROOT_PASSWORD=
+KEYCLOAK_ADMIN_PASSWORD=
+GRAFANA_ADMIN_USER=
+GRAFANA_ADMIN_PASSWORD=
+LEGACYBUY_USER=
+LEGACYBUY_PASSWORD=
+== 3. Le kit utilise-t-il env_file ou des réseaux à lui ?
+7:    env_file: .env
+25:    networks: [labnet]
+31:    env_file: .env
+46:    networks: [labnet]
+54:    env_file: .env
+72:    networks: [labnet]
+78:    env_file: .env
+92:    networks: [labnet]
+98:    env_file: .env
+110:    networks: [labnet]
+125:    networks: [labnet]
+131:    env_file: .env
+141:    networks: [labnet]
+151:    networks: [labnet]
+164:    networks: [labnet]
+176:    networks: [labnet]
+186:    networks: [labnet]
+191:    env_file: .env
+206:    networks: [labnet]
+216:    networks: [labnet]
+218:networks:
+== 4. Où est la table des lignes de commande ?
+                List of relations
+ Schema |        Name         | Type  |  Owner   
+--------+---------------------+-------+----------
+ source | purchase_order_line | table | culinova
+(1 row)
+
+== 5. Keycloak utilise-t-il PostgreSQL ?
+rien

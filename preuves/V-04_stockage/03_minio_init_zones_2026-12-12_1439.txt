@@ -1,0 +1,68 @@
+minio-init-1  | Added `lab` successfully.
+minio-init-1  | Bucket created successfully `lab/raw`.
+minio-init-1  | Bucket created successfully `lab/curated`.
+minio-init-1  | Bucket created successfully `lab/historical`.
+minio-init-1  | Bucket created successfully `lab/backups`.
+minio-init-1  | Bucket created successfully `lab/previa`.
+minio-init-1  | `/seed-data/source/purchase_order_line.csv` -> `lab/raw/source/purchase_order_line.csv`
+minio-init-1  | `/seed-data/source/legacybuy_history.csv` -> `lab/raw/source/legacybuy_history.csv`
+minio-init-1  | `/seed-data/source/sap_material.csv` -> `lab/raw/source/sap_material.csv`
+minio-init-1  | `/seed-data/source/sap_supplier.csv` -> `lab/raw/source/sap_supplier.csv`
+minio-init-1  | `/seed-data/source/siteops_daily_activity.csv` -> `lab/raw/source/siteops_daily_activity.csv`
+minio-init-1  | `/seed-data/source/supplierhub_catalog.csv` -> `lab/raw/source/supplierhub_catalog.csv`
+minio-init-1  | ┌───────────┬─────────────┬──────────┬─────────────┐
+minio-init-1  | │ Total     │ Transferred │ Duration │ Speed       │
+minio-init-1  | │ 47.79 MiB │ 47.79 MiB   │ 00m00s   │ 72.63 MiB/s │
+minio-init-1  | └───────────┴─────────────┴──────────┴─────────────┘
+minio-init-1  | `/seed-data/reference/calendar_events.csv` -> `lab/raw/reference/calendar_events.csv`
+minio-init-1  | `/seed-data/reference/product_master.csv` -> `lab/raw/reference/product_master.csv`
+minio-init-1  | `/seed-data/reference/site_reference.csv` -> `lab/raw/reference/site_reference.csv`
+minio-init-1  | ┌──────────┬─────────────┬──────────┬─────────────┐
+minio-init-1  | │ Total    │ Transferred │ Duration │ Speed       │
+minio-init-1  | │ 2.32 MiB │ 2.32 MiB    │ 00m00s   │ 38.63 MiB/s │
+minio-init-1  | └──────────┴─────────────┴──────────┴─────────────┘
+minio-init-1  | `/seed-data/previa/previa_predictions.csv` -> `lab/previa/previa_predictions.csv`
+minio-init-1  | ┌──────────┬─────────────┬──────────┬─────────────┐
+minio-init-1  | │ Total    │ Transferred │ Duration │ Speed       │
+minio-init-1  | │ 3.13 MiB │ 3.13 MiB    │ 00m00s   │ 36.09 MiB/s │
+minio-init-1  | └──────────┴─────────────┴──────────┴─────────────┘
+minio-init-1  | `/snapshot/curated_reference/product_master.csv` -> `lab/backups/baseline/curated_reference/product_master.csv`
+minio-init-1  | `/snapshot/manifest.json` -> `lab/backups/baseline/manifest.json`
+minio-init-1  | ┌────────────┬─────────────┬──────────┬─────────────┐
+minio-init-1  | │ Total      │ Transferred │ Duration │ Speed       │
+minio-init-1  | │ 948.82 KiB │ 948.82 KiB  │ 00m00s   │ 21.19 MiB/s │
+minio-init-1  | └────────────┴─────────────┴──────────┴─────────────┘
+minio-init-1  | Added `lab` successfully.
+minio-init-1  | Bucket created successfully `lab/raw`.
+minio-init-1  | Bucket created successfully `lab/curated`.
+minio-init-1  | Bucket created successfully `lab/historical`.
+minio-init-1  | Bucket created successfully `lab/backups`.
+minio-init-1  | Bucket created successfully `lab/previa`.
+minio-init-1  | `/seed-data/source/legacybuy_history.csv` -> `lab/raw/source/legacybuy_history.csv`
+minio-init-1  | `/seed-data/source/purchase_order_line.csv` -> `lab/raw/source/purchase_order_line.csv`
+minio-init-1  | `/seed-data/source/sap_material.csv` -> `lab/raw/source/sap_material.csv`
+minio-init-1  | `/seed-data/source/sap_supplier.csv` -> `lab/raw/source/sap_supplier.csv`
+minio-init-1  | `/seed-data/source/siteops_daily_activity.csv` -> `lab/raw/source/siteops_daily_activity.csv`
+minio-init-1  | `/seed-data/source/supplierhub_catalog.csv` -> `lab/raw/source/supplierhub_catalog.csv`
+minio-init-1  | ┌───────────┬─────────────┬──────────┬─────────────┐
+minio-init-1  | │ Total     │ Transferred │ Duration │ Speed       │
+minio-init-1  | │ 47.79 MiB │ 47.79 MiB   │ 00m00s   │ 57.22 MiB/s │
+minio-init-1  | └───────────┴─────────────┴──────────┴─────────────┘
+minio-init-1  | `/seed-data/reference/calendar_events.csv` -> `lab/raw/reference/calendar_events.csv`
+minio-init-1  | `/seed-data/reference/product_master.csv` -> `lab/raw/reference/product_master.csv`
+minio-init-1  | `/seed-data/reference/site_reference.csv` -> `lab/raw/reference/site_reference.csv`
+minio-init-1  | ┌──────────┬─────────────┬──────────┬─────────────┐
+minio-init-1  | │ Total    │ Transferred │ Duration │ Speed       │
+minio-init-1  | │ 2.32 MiB │ 2.32 MiB    │ 00m00s   │ 29.83 MiB/s │
+minio-init-1  | └──────────┴─────────────┴──────────┴─────────────┘
+minio-init-1  | `/seed-data/previa/previa_predictions.csv` -> `lab/previa/previa_predictions.csv`
+minio-init-1  | ┌──────────┬─────────────┬──────────┬─────────────┐
+minio-init-1  | │ Total    │ Transferred │ Duration │ Speed       │
+minio-init-1  | │ 3.13 MiB │ 3.13 MiB    │ 00m00s   │ 39.00 MiB/s │
+minio-init-1  | └──────────┴─────────────┴──────────┴─────────────┘
+minio-init-1  | `/snapshot/manifest.json` -> `lab/backups/baseline/manifest.json`
+minio-init-1  | `/snapshot/curated_reference/product_master.csv` -> `lab/backups/baseline/curated_reference/product_master.csv`
+minio-init-1  | ┌────────────┬─────────────┬──────────┬─────────────┐
+minio-init-1  | │ Total      │ Transferred │ Duration │ Speed       │
+minio-init-1  | │ 948.82 KiB │ 948.82 KiB  │ 00m00s   │ 16.90 MiB/s │
+minio-init-1  | └────────────┴─────────────┴──────────┴─────────────┘

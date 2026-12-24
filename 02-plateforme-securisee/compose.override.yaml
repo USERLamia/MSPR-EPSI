@@ -1,0 +1,35 @@
+# Ajouts du TP au labo (version partie 5 : OpenBao + alertes Grafana + Mailpit).
+services:
+  openbao:
+    image: openbao/openbao:2.7.3
+    command: ["server"]
+    environment:
+      BAO_ADDR: "http://127.0.0.1:8200"
+    ports:
+      - "127.0.0.1:8200:8200"
+    volumes:
+      - ./tp-l2/openbao/config.hcl:/openbao/config/config.hcl:ro
+      - openbao-data:/openbao/file
+      - openbao-logs:/openbao/logs
+    restart: unless-stopped
+
+  grafana:
+    environment:
+      GRAFANA_PG_DB: ${POSTGRES_DB}
+      GRAFANA_PG_PASSWORD: ${GRAFANA_PG_PASSWORD:-}
+      GF_SMTP_ENABLED: "true"
+      GF_SMTP_HOST: "mailpit:1025"
+      GF_SMTP_FROM_ADDRESS: "grafana@culinova.lab"
+      GF_SMTP_SKIP_VERIFY: "true"
+
+  mailpit:   # boîte mail de test : elle reçoit les alertes de Grafana
+    image: axllent/mailpit:v1.35.1
+    profiles: ["observability"]
+    ports:
+      - "127.0.0.1:8025:8025"
+    networks: [labnet]
+    restart: unless-stopped
+
+volumes:
+  openbao-data:
+  openbao-logs:

@@ -1,0 +1,30 @@
+=== Vérification du constat L-06 – 2026-11-16 23:18 ===
+Dossier du labo : /home/lamia/CULINOVA/culinova-mspr-lab-distribution-v1
+Fichiers de flux trouvés : 2
+
+--- 1. Écritures qui ajoutent des lignes ---
+
+--- 2. Écritures protégées contre les doublons ---
+
+--- 2b. Écritures qui écrasent un fichier existant (même nom = pas de doublon) ---
+pipelines/flows/quality_checks.py:25:    p.write_text(json.dumps(results,indent=2),encoding="utf-8")
+pipelines/flows/siteops_ingest.py:22:    p.write_text(json.dumps(rows,ensure_ascii=False,indent=2),encoding="utf-8")
+pipelines/flows/siteops_ingest.py:25:    client.fput_object("raw",f"siteops/{p.name}",str(p))
+
+--- 3. Matérialisation des modèles dbt ---
+dbt/dbt_project.yml:9:      +materialized: view
+dbt/dbt_project.yml:11:      +materialized: table
+=> modèles incrémentaux : 0 ; avec clé unique : 0
+
+--- 4. Conclusion ---
+Date de la vérification : 16/11/2026 à 23:18
+Ajouts : 0 ; écritures protégées : 0
+=> L-06 NON REPRODUIT SUR LE LABO : les flux du labo écrasent leurs fichiers
+   (même nom) et dbt reconstruit ses tables en entier : un rejeu ne crée pas
+   de doublon ici. Le constat reste appuyé sur A3 §4 (I-06), A7 §6 et A11 §3.
+
+Test manuel possible (NON lancé par ce script, à faire sur une copie) :
+   compter les lignes d'une table, relancer le même flux, recompter.
+   Si le nombre augmente, le rejeu n'est pas idempotent.
+
+Preuve enregistrée dans : /home/lamia/Bureau/mspr/preuves/audit/L-06/L-06_verification_2026-11-16_23-18.txt

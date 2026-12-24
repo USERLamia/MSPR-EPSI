@@ -1,0 +1,3 @@
+2026-10-08 17:19:57,629 level=INFO service=culinova-api action=list_products actor=anonymous rows=100
+2026-10-08 17:20:04,824 level=INFO service=culinova-api action=list_suppliers actor=anonymous rows=100
+2026-10-08 17:52:01,597 level=INFO service=culinova-api action=list_products actor=jean.moret rows=100

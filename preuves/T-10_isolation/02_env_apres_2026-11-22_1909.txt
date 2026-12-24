@@ -1,0 +1,2 @@
+dim. 22 nov. 2026 19:09:12 CET
+-rw------- 1 lamia lamia 662 nov.  16 13:15 .env

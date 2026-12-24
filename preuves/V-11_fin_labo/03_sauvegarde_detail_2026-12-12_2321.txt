@@ -1,0 +1,17 @@
+sam. 12 déc. 2026 23:37:11 CET
+--- contenu postgres_baseline.sql
+-- CULINOVA LAB - sauvegarde PostgreSQL de démonstration
+DROP SCHEMA IF EXISTS restore_demo CASCADE;
+CREATE SCHEMA restore_demo;
+CREATE TABLE restore_demo.product_master AS
+SELECT * FROM source.product_master WHERE product_master_id IN ('PM-00412','PM-00631','PM-00704','PM-00887');
+CREATE TABLE restore_demo.site_reference AS
+SELECT * FROM source.site_reference WHERE site_id IN ('S-0048','S-0182','S-0377','S-0214','S-0063','S-0521');
+--- lignes product_master.csv sauvegarde (avec en-tete)
+10001
+--- lignes en base
+ 10000
+
+--- snapshot minio local
+backups/minio_snapshot/manifest.json
+backups/minio_snapshot/curated_reference/product_master.csv

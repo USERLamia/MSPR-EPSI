@@ -1,0 +1,28 @@
+sam. 12 déc. 2026 23:22:47 CET
+--- fichier
+total 8
+drwxrwxr-x 3 lamia lamia 4096 oct.   8 18:24 minio_snapshot
+-rw-r--r-- 1 lamia lamia  438 oct.   2 16:49 postgres_baseline.sql
+--- tables sauvegardees
+--- lignes product_master dans la sauvegarde
+0
+--- zone MinIO backups
+/data/backups:
+baseline
+
+/data/backups/baseline:
+curated_reference
+manifest.json
+
+/data/backups/baseline/curated_reference:
+product_master.csv
+
+/data/backups/baseline/curated_reference/product_master.csv:
+3fcfcb4e-6f2e-4412-ac98-523953efdd3e
+xl.meta
+
+/data/backups/baseline/curated_reference/product_master.csv/3fcfcb4e-6f2e-4412-ac98-523953efdd3e:
+part.1
+
+/data/backups/baseline/manifest.json:
+xl.meta

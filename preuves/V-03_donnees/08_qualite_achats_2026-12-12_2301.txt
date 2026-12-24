@@ -1,0 +1,30 @@
+              now              
+-------------------------------
+ 2026-12-12 22:02:28.222166+00
+(1 row)
+
+ fournisseurs | sans_nom | sans_tva | tva_en_double 
+--------------+----------+----------+---------------
+          650 |        0 |        0 |             0
+(1 row)
+
+ lignes_catalogue | sans_prix | prix_negatif_ou_nul | sans_gtin | doublons 
+------------------+-----------+---------------------+-----------+----------
+            25000 |         0 |                   0 |       581 |    14997
+(1 row)
+
+ lignes_commande | doublons | qte_negative_ou_nulle | sans_prix | nb_devises 
+-----------------+----------+-----------------------+-----------+------------
+          150000 |        0 |                     0 |         0 |          1
+(1 row)
+
+ commandes_fournisseur_inconnu 
+-------------------------------
+                             0
+(1 row)
+
+ catalogue_fournisseur_inconnu 
+-------------------------------
+                             0
+(1 row)
+

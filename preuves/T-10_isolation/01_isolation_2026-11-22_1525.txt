@@ -1,0 +1,23 @@
+dim. 22 nov. 2026 15:25:57 CET
+--- Système ---
+Distributor ID:	Linuxmint
+Description:	Linux Mint 22.2
+Release:	22.2
+Codename:	zara
+               total       utilisé      libre     partagé tamp/cache   disponible
+Mem:           7,6Gi       6,1Gi       336Mi       614Mi       2,1Gi       1,5Gi
+Échange:       2,0Gi       1,4Gi       651Mi
+--- .env ---
+-rw-r--r-- 1 lamia lamia 662 nov.  16 13:15 .env
+--- Réseau ---
+culinova-mspr-lab_labnet driver=bridge
+--- Volumes ---
+local     culinova-mspr-lab_grafanadata
+local     culinova-mspr-lab_keycloakdata
+local     culinova-mspr-lab_lokidata
+local     culinova-mspr-lab_miniodata
+local     culinova-mspr-lab_pgdata
+local     culinova-mspr-lab_prefectdata
+local     culinova-mspr-lab_prometheusdata
+--- Groupe docker ---
+docker:x:131:lamia

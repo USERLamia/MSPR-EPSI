@@ -1,0 +1,18 @@
+# Ajouts du TP au labo (version partie 4 : OpenBao). Docker lit compose.override.yaml automatiquement.
+services:
+  openbao:
+    image: openbao/openbao:2.7.3
+    command: ["server"]
+    environment:
+      BAO_ADDR: "http://127.0.0.1:8200"
+    ports:
+      - "127.0.0.1:8200:8200"
+    volumes:
+      - ./tp-l2/openbao/config.hcl:/openbao/config/config.hcl:ro
+      - openbao-data:/openbao/file
+      - openbao-logs:/openbao/logs
+    restart: unless-stopped
+
+volumes:
+  openbao-data:
+  openbao-logs:

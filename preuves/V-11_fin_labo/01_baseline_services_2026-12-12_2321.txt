@@ -1,0 +1,36 @@
+sam. 12 déc. 2026 23:21:21 CET
+--- fichiers baseline
+./backups/postgres_baseline.sql
+--- tables baseline
+ table_schema | table_name 
+--------------+------------
+(0 rows)
+
+--- profils prevus
+bi
+core
+identity
+observability
+orchestration
+security
+tools
+--- services prevus
+postgres
+api
+minio
+prefect
+promtail
+toolbox
+trivy
+loki
+prometheus
+grafana
+keycloak
+metabase
+minio-init
+--- services actifs
+SERVICE    STATUS
+api        Up 10 hours
+keycloak   Up 10 hours
+minio      Up 10 hours (healthy)
+postgres   Up 10 hours (healthy)
