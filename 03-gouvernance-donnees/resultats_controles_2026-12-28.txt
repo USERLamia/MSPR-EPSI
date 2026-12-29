@@ -1,0 +1,54 @@
+Pager usage is off.
+=== Contrôles des règles du L3 ===
+     execute_le      
+---------------------
+ 2026-12-28 22:24:18
+(1 row)
+
+   regle   |                            libelle                             |                                       mesure                                       |       seuil        |          verdict          
+-----------+----------------------------------------------------------------+------------------------------------------------------------------------------------+--------------------+---------------------------
+ RQ-01     | product_master_id unique                                       | 10000 fiches pour 9995 identifiants                                                | 100 %              | Non respecté
+ RQ-02     | Fiche active avec catégorie et unité valides                   | 9953 sur 9953 fiches actives                                                       | >= 99,5 %          | Respecté
+ RQ-03     | Fiche active rattachée à un article SAP                        | 9850 sur 9953 (98.97 %)                                                            | >= 98 %            | Respecté
+ RQ-04     | Même conditionnement dans Product Master, SAP et SupplierHub   | 0 écart(s) avec SAP, 22 écart(s) avec SupplierHub                                  | 0 écart            | Non respecté
+ RQ-05     | Allergènes issus de la liste contrôlée (catalogue SupplierHub) | 6 ligne(s) hors liste sur 25000                                                    | 0 ligne hors liste | Non respecté
+ RQ-06     | Produit actif rattaché à un fournisseur actif                  | 312 produit(s) actif(s) chez un fournisseur inactif                                | 0 écart            | Non respecté
+ RQ-07     | Contacts des fournisseurs inactifs                             | 20 fournisseur(s) inactif(s) avec un contact ; 2 adresse(s) nominative(s) dans SAP | 0 copie            | À examiner avec la DPO
+ RQ-08     | Chaque ligne porte son identifiant de lot et sa source         | Aucune colonne d'identifiant de lot dans les tables (constat C-31)                 | 100 %              | Non mesurable sur le labo
+ Intégrité | Ligne de commande rattachée à un article SAP                   | 0 ligne(s) orpheline(s) sur 150000                                                 | 0                  | Respecté
+(9 rows)
+
+
+=== Détail RQ-01 : identifiants en double ===
+ product_master_id |     product_name      |     gtin      
+-------------------+-----------------------+---------------
+ PM-00412          | Lait Demi Ecreme 1L   | 3560070123456
+ PM-00412          | Produit 00412         | 3200000000412
+ PM-00631          | Produit 00631         | 3200000000631
+ PM-00631          | Yaourt Nature 125G    | 3273220011248
+ PM-00704          | Pain Sans Gluten 350G | 3760123400782
+ PM-00704          | Produit 00704         | 3200000000704
+ PM-00887          | Pomme Golden 1Kg      | 3412345678901
+ PM-00887          | Pomme Golden Vrac     | 3412345678901
+ PM-00887          | Produit 00887         | 3200000000887
+(9 rows)
+
+
+=== Détail RQ-04 : cas du yaourt (annexe A4) ===
+ product_master_id |    master_name     | master_pack | sap_pack | supplier_pack 
+-------------------+--------------------+-------------+----------+---------------
+ PM-00631          | Yaourt Nature 125G |          12 |       12 |            24
+(1 row)
+
+
+=== Détail RQ-05 : valeurs hors liste dans le catalogue ===
+ supplierhub_id |          product_name          |  allergens   
+----------------+--------------------------------+--------------
+ SUP-077        | Pain sans gluten tranché 350 g | gluten; soja
+ SUP-077        | Pain Sans Gluten 350G          | gluten; soja
+ SUP-077        | Pain Sans Gluten 350G          | gluten; soja
+ SUP-077        | Pain Sans Gluten 350G          | gluten; soja
+ SUP-124        | Lait demi-écrémé 1 L           | lait
+ SUP-308        | Yaourt nature 125 g x24        | lait
+(6 rows)
+
