@@ -1,0 +1,10 @@
+famille,indicateur,valeur,unite,cible,sens
+Qualité des données,RQ-01 Identifiant produit unique,99.95,%,100,max
+Qualité des données,RQ-03 Fiches actives rattachées à un article SAP,98.97,%,98,max
+Qualité des données,RQ-05 Lignes avec allergènes hors liste,6,lignes,0,min
+Qualité des données,RQ-06 Produits actifs chez un fournisseur inactif,312,produits,0,min
+Qualité des données,RQ-09 Jours de commandes présents,100.00,%,100,max
+PREVIA,Erreur médiane des recommandations,6.5,%,,min
+PREVIA,Réel dans l'intervalle annoncé,71.7,%,,max
+PREVIA,Recommandations acceptées sans changement,57.3,%,,info
+PREVIA,Ajustements ou refus sans motif,20.1,%,0,min

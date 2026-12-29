@@ -1,0 +1,7 @@
+axe,segment,predictions,erreur_mediane_pct,dans_intervalle_pct,acceptees_pct
+Ensemble,Tous les sites,35000,6.5,71.7,57.3
+Fraîcheur des données,6 h ou moins,34922,6.5,71.8,57.3
+Fraîcheur des données,Plus de 6 h,78,19.0,23.1,64.1
+Type de site,ENSEIGNEMENT,11667,6.0,73.7,57.2
+Type de site,ENTREPRISE,11666,6.1,73.6,57.5
+Type de site,SANTE,11667,7.4,67.8,57.3

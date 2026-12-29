@@ -1,0 +1,77 @@
+== L5 du 29/12/2026 14:23:30 ==
+
+-- Étape 1 : indicateurs calculés sur le labo (T-07)
+NOTICE:  schema "pilotage" already exists, skipping
+CREATE SCHEMA
+CREATE VIEW
+CREATE VIEW
+Pager usage is off.
+     calcule_le      
+---------------------
+ 2026-12-29 13:23:31
+(1 row)
+
+                    indicateur                     | valeur |  unite   | cible 
+---------------------------------------------------+--------+----------+-------
+ RQ-01 Identifiant produit unique                  |  99.95 | %        |   100
+ RQ-03 Fiches actives rattachées à un article SAP  |  98.97 | %        |    98
+ RQ-05 Lignes avec allergènes hors liste           |      6 | lignes   |     0
+ RQ-06 Produits actifs chez un fournisseur inactif |    312 | produits |     0
+ RQ-09 Jours de commandes présents                 | 100.00 | %        |   100
+ Erreur médiane des recommandations                |    6.5 | %        |      
+ Réel dans l'intervalle annoncé                    |   71.7 | %        |      
+ Recommandations acceptées sans changement         |   57.3 | %        |      
+ Ajustements ou refus sans motif                   |   20.1 | %        |     0
+(9 rows)
+
+          axe          |    segment     | predictions | erreur_mediane_pct | dans_intervalle_pct | acceptees_pct 
+-----------------------+----------------+-------------+--------------------+---------------------+---------------
+ Ensemble              | Tous les sites |       35000 |                6.5 |                71.7 |          57.3
+ Fraîcheur des données | 6 h ou moins   |       34922 |                6.5 |                71.8 |          57.3
+ Fraîcheur des données | Plus de 6 h    |          78 |               19.0 |                23.1 |          64.1
+ Type de site          | ENSEIGNEMENT   |       11667 |                6.0 |                73.7 |          57.2
+ Type de site          | ENTREPRISE     |       11666 |                6.1 |                73.6 |          57.5
+ Type de site          | SANTE          |       11667 |                7.4 |                67.8 |          57.3
+(6 rows)
+
+
+-- Étape 2 : action de sobriété (T-06)
+ Container culinova-mspr-lab-toolbox-run-fcebb796a3e9 Creating 
+ Container culinova-mspr-lab-toolbox-run-fcebb796a3e9 Created 
+== Test de sobriété du 29/12/2026 13:23:43 ==
+Fichier : datasets/source/legacybuy_history.csv (300000 lignes)
+Conversion en Parquet ZSTD : 0,52 s
+
+Mesure                                       | Avant (CSV)                      | Après (Parquet)                  | Gain
+Taille de l'historique LegacyBuy             | 20,13 Mo                         | 1,67 Mo                          | 91,7 %
+Même analyse rejouée 20 fois                 | 2,79 s                           | 0,48 s                           | 82,8 %
+Émissions estimées de ces 20 analyses        | 0,499 mg CO2e                    | 0,104 mg CO2e                    | 79,1 %
+Résultat de l'analyse                        | 2800 groupes ; total 229 635 231,56 | 2800 groupes ; total 229 635 231,56 | Identique
+
+Empreinte du résultat CSV     : 3387b9a11e102057
+Empreinte du résultat Parquet : 3387b9a11e102057
+Émissions : estimation CodeCarbon hors ligne (France), utile pour comparer avant et après,
+pas pour faire un bilan carbone.
+
+-- Étape 3 : tableau de bord
+ Container culinova-mspr-lab-toolbox-run-f73c467ca2d6 Creating 
+ Container culinova-mspr-lab-toolbox-run-f73c467ca2d6 Created 
+Tableau de bord écrit : preuves/L5/resultats/tableau_de_bord.html (20 indicateurs)
+  RQ-01 Identifiant produit unique                   99.95 %
+  RQ-03 Fiches actives rattachées à un article SAP   98.97 %
+  RQ-05 Lignes avec allergènes hors liste            6 lignes
+  RQ-06 Produits actifs chez un fournisseur inactif  312 produits
+  RQ-09 Jours de commandes présents                  100.00 %
+  Erreur médiane des recommandations                 6.5 %
+  Réel dans l'intervalle annoncé                     71.7 %
+  Recommandations acceptées sans changement          57.3 %
+  Ajustements ou refus sans motif                    20.1 %
+
+Terminé. Preuves dans preuves/L5/resultats :
+total 40
+-rw-rw-r-- 1 mylene mylene  4108 Dec 29 14:23 journal_2026-12-29.txt
+-rw-r--r-- 1 mylene mylene   676 Dec 29 14:23 kpi_labo_2026-12-29.csv
+-rw-r--r-- 1 mylene mylene   368 Dec 29 14:23 previa_segments_2026-12-29.csv
+-rw-r--r-- 1 mylene mylene   340 Dec 29 14:23 sobriete.csv
+-rw-r--r-- 1 mylene mylene  1009 Dec 29 14:23 sobriete.txt
+-rw-r--r-- 1 mylene mylene 12294 Dec 29 14:23 tableau_de_bord.html

@@ -1,0 +1,14 @@
+== Test de sobriété du 29/12/2026 13:23:43 ==
+Fichier : datasets/source/legacybuy_history.csv (300000 lignes)
+Conversion en Parquet ZSTD : 0,52 s
+
+Mesure                                       | Avant (CSV)                      | Après (Parquet)                  | Gain
+Taille de l'historique LegacyBuy             | 20,13 Mo                         | 1,67 Mo                          | 91,7 %
+Même analyse rejouée 20 fois                 | 2,79 s                           | 0,48 s                           | 82,8 %
+Émissions estimées de ces 20 analyses        | 0,499 mg CO2e                    | 0,104 mg CO2e                    | 79,1 %
+Résultat de l'analyse                        | 2800 groupes ; total 229 635 231,56 | 2800 groupes ; total 229 635 231,56 | Identique
+
+Empreinte du résultat CSV     : 3387b9a11e102057
+Empreinte du résultat Parquet : 3387b9a11e102057
+Émissions : estimation CodeCarbon hors ligne (France), utile pour comparer avant et après,
+pas pour faire un bilan carbone.
