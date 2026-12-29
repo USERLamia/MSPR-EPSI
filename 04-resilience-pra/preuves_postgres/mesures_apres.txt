@@ -1,0 +1,5 @@
+fiches_produit|10000
+fournisseurs|650
+lignes_commande|150000
+lignes_vue_achats|5850
+total_commandes_eur|138809880.44

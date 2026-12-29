@@ -1,0 +1,14 @@
+NOTICE:  drop cascades to 13 other objects
+DETAIL:  drop cascades to table source.sap_supplier
+drop cascades to table source.sap_material
+drop cascades to table source.supplierhub_catalog
+drop cascades to table source.purchase_order_line
+drop cascades to view mart.v_supplier_spend
+drop cascades to table source.siteops_daily_activity
+drop cascades to view mart.v_site_daily_performance
+drop cascades to table source.product_master
+drop cascades to view curated.v_product_reconciliation
+drop cascades to table source.site_reference
+drop cascades to table source.calendar_events
+drop cascades to table source.legacybuy_history
+drop cascades to table source.previa_predictions

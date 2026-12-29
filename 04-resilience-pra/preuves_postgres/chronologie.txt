@@ -1,0 +1,28 @@
+== Test de reprise PostgreSQL du 19/12/2026 ==
+15:29:54  1. Mesures de référence
+fiches_produit|10000
+fournisseurs|650
+lignes_commande|150000
+lignes_vue_achats|5850
+total_commandes_eur|138809880.44
+15:29:54  2. Sauvegarde complète (pg_dump) vers /home/mylene/sauvegardes/culinova_20261219_152954.dump
+15:30:02     Sauvegarde terminée en 7,7 s, taille 16M
+15:30:03     Sauvegarde vérifiée (pg_restore --list OK)
+15:30:08  3. Activité après la sauvegarde : commande PO-RPO-TEST ajoutée
+15:30:14  4. Incident simulé : DROP SCHEMA source CASCADE
+15:30:14     Objets supprimés en cascade : drop cascades to 13 other objects
+15:30:15  5. Détection : la vue mart.v_supplier_spend n'existe plus
+15:30:15  6. Restauration (pg_restore --clean --if-exists)
+15:30:20     Restauration terminée en 5,3 s, code retour 0
+15:30:21  7. Contrôle d'intégrité : 0 différence(s) sur 5 contrôles
+15:30:22  8. Reporting disponible : dernier mois 2026-09-01 : 15164104.16 EUR
+15:30:22  9. Commande PO-RPO-TEST après reprise : 0 ligne (0 = perdue, comme attendu)
+
+15:30:22  RESUME
+15:30:22     Incident -> reporting disponible : 8,0 s
+15:30:22     Incident -> détection            : 1,2 s
+15:30:22     Durée de la restauration         : 5,3 s
+15:30:22     Différences d'intégrité           : 0 sur 5
+15:30:22     Fenêtre de perte (RPO mesuré)     : 11,4 s entre la fin de la sauvegarde et l'incident
+15:30:22     Commande ajoutée après sauvegarde : perdue
+15:30:22     Code retour de la restauration    : 0
