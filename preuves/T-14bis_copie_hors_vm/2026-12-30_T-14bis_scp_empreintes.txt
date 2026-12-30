@@ -1,0 +1,14 @@
+T-14 bis - copie hors VM et empreintes - 2026-12-30 (transcription de la capture, nom d'utilisateur masque)
+Fichier : culinova_2026-12-20_160941.sql.gz (16 Mo, sauvegarde du 20/12/2026)
+
+Dans la VM (ssh -p 2222 ... "sha256sum ~/sauvegardes/culinova_2026-12-20_160941.sql.gz") :
+b43877462ff3d48d334b8a3940703aee2990eb1e0e69a4b7346822598642c438
+
+Copie vers Windows : scp -P 2222 ...:~/sauvegardes/culinova_2026-12-20_160941.sql.gz $HOME\Documents\sauvegardes-culinova\verif\
+culinova_2026-12-20_160941.sql.gz   100%   16MB   8.4MB/s   00:01
+
+Sous Windows (Get-FileHash -Algorithm SHA256) :
+B43877462FF3D48D334B8A3940703AEE2990EB1E0E69A4B7346822598642C438
+
+Nouveau calcul dans la VM apres la copie : meme empreinte.
+Resultat : les 3 empreintes sont identiques. C'est aussi l'empreinte notee dans preuves/T-14_restauration/2026-12-20_T-14_sauvegarde.txt.

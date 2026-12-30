@@ -1,0 +1,4 @@
+mer. 30 déc. 2026 14:48:55 CET
+LISTEN 0      4096       127.0.0.1:8080       0.0.0.0:*    users:(("docker-proxy",pid=23390,fd=7))
+LISTEN 0      4096       127.0.0.1:4200       0.0.0.0:*    users:(("docker-proxy",pid=24269,fd=7))
+LISTEN 0      4096       127.0.0.1:3001       0.0.0.0:*    users:(("docker-proxy",pid=25907,fd=7))
