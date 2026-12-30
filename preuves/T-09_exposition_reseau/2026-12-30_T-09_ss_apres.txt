@@ -1,0 +1,8 @@
+LISTEN 0      4096       127.0.0.1:5432       0.0.0.0:*    users:(("docker-proxy",pid=2867,fd=7))               
+LISTEN 0      4096       127.0.0.1:9090       0.0.0.0:*    users:(("docker-proxy",pid=3960,fd=7))               
+LISTEN 0      4096       127.0.0.1:9000       0.0.0.0:*    users:(("docker-proxy",pid=2802,fd=7))               
+LISTEN 0      4096       127.0.0.1:9001       0.0.0.0:*    users:(("docker-proxy",pid=2819,fd=7))               
+LISTEN 0      4096       127.0.0.1:8025       0.0.0.0:*    users:(("docker-proxy",pid=4052,fd=7))               
+LISTEN 0      4096       127.0.0.1:8000       0.0.0.0:*    users:(("docker-proxy",pid=3270,fd=7))               
+LISTEN 0      4096       127.0.0.1:3100       0.0.0.0:*    users:(("docker-proxy",pid=3995,fd=7))               
+LISTEN 0      4096       127.0.0.1:3000       0.0.0.0:*    users:(("docker-proxy",pid=4174,fd=7))               

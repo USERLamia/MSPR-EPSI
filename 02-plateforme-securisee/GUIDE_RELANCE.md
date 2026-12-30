@@ -31,11 +31,22 @@ cp tp-l2/grafana/alerting/*.yaml monitoring/grafana/provisioning/alerting/
 cp tp-l2/grafana/datasources/*.yaml monitoring/grafana/provisioning/datasources/
 ```
 
-Fermez les ports au réseau (test T-09). Cette commande modifie le `compose.yaml` du kit :
+Ports fermés au réseau (test T-09) : rien à faire. Le `compose.override.yaml` copié plus haut limite les 12 ports du labo à 127.0.0.1 avec `ports: !override`, sans modifier le `compose.yaml` du kit. Il faut Docker Compose 2.24.4 ou plus récent :
 
 ```bash
-patch compose.yaml < "$DEPOT/preuves/T-09_exposition_reseau/02_diff_compose.txt"
+docker compose version
 ```
+
+Après le premier démarrage (partie 4), vérifiez les ports. Aucune ligne ne doit afficher `TOUTES` :
+
+```bash
+./tp-l2/verif_ports.sh
+sudo ss -tlnp | grep docker-proxy
+```
+
+Depuis Windows, ouvrez les pages du labo par un tunnel SSH, par exemple `ssh -p <port SSH redirigé> -L 3000:127.0.0.1:3000 -L 8025:127.0.0.1:8025 <utilisateur>@127.0.0.1`. Dans VirtualBox, seule la redirection SSH reste utile.
+
+L'ancien correctif `02_diff_compose.txt` (22/11) reste dans les preuves, mais il ne sert plus : il ne couvrait ni Grafana (3000) ni Loki (3100).
 
 Ouvrez ensuite `tp-l2/config.sh` et adaptez les chemins `LAB` et `PREUVES`.
 

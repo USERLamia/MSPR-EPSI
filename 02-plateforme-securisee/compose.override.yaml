@@ -1,4 +1,8 @@
 # Ajouts du TP au labo (version partie 5 : OpenBao + alertes Grafana + Mailpit).
+# T-09 : tous les ports du labo écoutent seulement sur 127.0.0.1 dans la VM.
+# « !override » remplace les ports du kit au lieu de s'y ajouter : le compose.yaml
+# du kit n'est plus modifié. Il faut Docker Compose 2.24.4 ou plus récent.
+# Accès depuis Windows : par tunnel SSH (ssh -L).
 services:
   openbao:
     image: openbao/openbao:2.7.3
@@ -21,6 +25,8 @@ services:
       GF_SMTP_HOST: "mailpit:1025"
       GF_SMTP_FROM_ADDRESS: "grafana@culinova.lab"
       GF_SMTP_SKIP_VERIFY: "true"
+    ports: !override
+      - "127.0.0.1:3000:3000"
 
   mailpit:   # boîte mail de test : elle reçoit les alertes de Grafana
     image: axllent/mailpit:v1.35.1
@@ -29,6 +35,39 @@ services:
       - "127.0.0.1:8025:8025"
     networks: [labnet]
     restart: unless-stopped
+
+  api:
+    ports: !override
+      - "127.0.0.1:8000:8000"
+
+  keycloak:
+    ports: !override
+      - "127.0.0.1:8080:8080"
+
+  loki:
+    ports: !override
+      - "127.0.0.1:3100:3100"
+
+  metabase:
+    ports: !override
+      - "127.0.0.1:3001:3000"
+
+  minio:
+    ports: !override
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9001:9001"
+
+  postgres:
+    ports: !override
+      - "127.0.0.1:5432:5432"
+
+  prefect:
+    ports: !override
+      - "127.0.0.1:4200:4200"
+
+  prometheus:
+    ports: !override
+      - "127.0.0.1:9090:9090"
 
 volumes:
   openbao-data:

@@ -1,0 +1,12 @@
+Ports publies - 2026-12-30 12:29:26 CET
+api TOUTES 8000 -> 8000
+grafana TOUTES 3000 -> 3000
+keycloak TOUTES 8080 -> 8080
+loki TOUTES 3100 -> 3100
+mailpit 127.0.0.1 8025 -> 8025
+metabase TOUTES 3001 -> 3000
+minio TOUTES 9000 -> 9000
+minio TOUTES 9001 -> 9001
+postgres TOUTES 5432 -> 5432
+prefect TOUTES 4200 -> 4200
+prometheus TOUTES 9090 -> 9090
