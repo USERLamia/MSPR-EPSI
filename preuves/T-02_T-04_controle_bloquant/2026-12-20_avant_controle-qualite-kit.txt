@@ -1,0 +1,5 @@
+14:29:50.993 | INFO    | Flow run 'passionate-galago' - Beginning flow run 'passionate-galago' for flow 'quality-checks-lab'
+14:29:51.020 | INFO    | Flow run 'passionate-galago' - View at http://prefect:4200/runs/flow-run/62f8670d-810b-45b6-b731-7027bf8fc96b
+14:29:51.930 | INFO    | Task run 'run_checks-898' - Finished in state Completed()
+14:29:52.034 | INFO    | Flow run 'passionate-galago' - Finished in state Completed()
+{'served_gt_produced': 50, 'negative_waste': 35, 'unmapped_local_product': 159, 'duplicate_gtin_master': 1, 'stale_supplier_contacts': 20}

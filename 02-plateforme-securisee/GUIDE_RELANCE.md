@@ -126,9 +126,33 @@ bash tp-l2/sauvegarde.sh
 bash tp-l2/test_restauration.sh
 ```
 
-Attendu : `RÉSULTAT : 0 différence. La restauration est complète.`
+Attendu : `RÉSULTAT : 0 différence. La restauration est complète.` et `code 0` avec `echo "code $?"`. Le script renvoie 4 s'il trouve une différence. Le schéma de test `tp_test` n'est pas comparé.
 
-Le dossier `~/sauvegardes-labo` contient une copie de la base : il ne va pas dans Git.
+Le dossier `~/sauvegardes-labo` contient une copie de la base : il ne va pas dans Git. `sauvegarde.sh` garde 7 jours de sauvegardes et n'efface les plus anciennes qu'après une nouvelle sauvegarde vérifiée.
+
+Pour lancer la sauvegarde chaque jour à 12 h 30, ajoutez cette ligne avec `crontab -e` (le chemin doit être le même que `LAB` dans `tp-l2/config.sh`) :
+
+```
+30 12 * * * bash "$HOME/CULINOVA/culinova-mspr-lab-distribution-v1/tp-l2/sauvegarde.sh" >> "$HOME/sauvegardes-labo/cron.log" 2>&1
+```
+
+### T-14 bis : la copie hors de la VM
+
+Copiez la dernière sauvegarde et son fichier `.sha256` hors de la VM (par exemple avec `scp` vers l'hôte), vérifiez l'empreinte de l'autre côté, puis ramenez la copie dans la VM et testez-la :
+
+```bash
+bash tp-l2/test_restauration.sh ~/depuis-hote/pg_dumpall_AAAA-MM-JJ_HHMM.sql.gz; echo "code $?"
+```
+
+Le fichier `.sha256` doit être à côté du `.sql.gz`. Attendu : `code 0`.
+
+### T-04 : le contrôle qui bloque la publication
+
+```bash
+bash tp-l2/controle_unicite.sh && echo PUBLICATION LANCEE; echo "code $?"
+```
+
+Attendu : `PUBLICATION BLOQUÉE : 4 product_master_id en double`, `code 3`, et pas de `PUBLICATION LANCEE`.
 
 ### T-11 : l'alerte sur les données Achats
 

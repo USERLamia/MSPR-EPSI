@@ -1,0 +1,6 @@
+NAME                             IMAGE                                        COMMAND                  SERVICE      CREATED        STATUS                      PORTS
+culinova-mspr-lab-api-1          culinova-mspr-lab-api                        "uvicorn app:app --h…"   api          35 hours ago   Up 33 seconds               0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+culinova-mspr-lab-keycloak-1     quay.io/keycloak/keycloak:26.0.7             "/opt/keycloak/bin/k…"   keycloak     35 hours ago   Up 56 seconds               8443/tcp, 0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp, 9000/tcp
+culinova-mspr-lab-minio-1        cgr.dev/chainguard/minio:latest              "/usr/bin/minio serv…"   minio        35 hours ago   Up 55 seconds (healthy)     0.0.0.0:9000-9001->9000-9001/tcp, [::]:9000-9001->9000-9001/tcp
+culinova-mspr-lab-minio-init-1   cgr.dev/chainguard/minio-client:latest-dev   "/bin/sh -c ' mc ali…"   minio-init   35 hours ago   Exited (0) 21 seconds ago   
+culinova-mspr-lab-postgres-1     postgres:16-alpine                           "docker-entrypoint.s…"   postgres     35 hours ago   Up 55 seconds (healthy)     0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp

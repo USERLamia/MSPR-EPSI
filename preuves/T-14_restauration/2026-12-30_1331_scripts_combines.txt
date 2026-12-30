@@ -1,0 +1,28 @@
+Preuve : scripts combinés rejoués sur lamia-vm-01 le 30/12/2026 à 13 h 31 (CET)
+Commande : bash tp-l2/sauvegarde.sh; bash tp-l2/test_restauration.sh; echo "code $?"; bash tp-l2/controle_unicite.sh; echo "code $?"
+
+Sauvegarde PostgreSQL - 2026-12-30 13:31:08 CET
+Fichier   : /home/lamia/sauvegardes-labo/pg_dumpall_2026-12-30_1331.sql.gz
+Taille    : 16M
+Durée     : 4 s
+Empreinte : 0c5a4d6987bc35f26e31d9527c8e17c9eec1fcb94ddeec494c7cb0cf20ab3697
+Anciennes sauvegardes effacées : 0 fichier(s) de plus de 7 jours
+2026-12-30 13:31:13 sauvegarde OK : /home/lamia/sauvegardes-labo/pg_dumpall_2026-12-30_1331.sql.gz (16M, 4 s)
+Test de restauration - 2026-12-30 13:31:13 CET
+== Sauvegarde testée : /home/lamia/sauvegardes-labo/pg_dumpall_2026-12-30_1331.sql.gz
+== 1. Le fichier est-il intact ?
+pg_dumpall_2026-12-30_1331.sql.gz: Réussi
+== 2. Restauration dans une base vide (conteneur restore-test)
+   Durée de la restauration : 8 secondes (objectif RTO : 4 h)
+   Erreurs pendant la restauration : 0 (voir /tmp/restauration.log)
+== 3. Bases présentes après restauration
+culinova
+postgres
+== 4. Comparaison du nombre de lignes, table par table (base culinova, sans le schéma de test tp_test)
+   Tables comptées : 12
+   RÉSULTAT : 0 différence. La restauration est complète.
+== 5. Nettoyage du conteneur de test (code de retour : 0)
+code 0
+Contrôle unicité product_master_id sur source.product_master - 2026-12-30 13:31:22 CET
+PUBLICATION BLOQUÉE : 4 product_master_id en double
+code 3

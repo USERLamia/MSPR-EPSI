@@ -1,0 +1,8 @@
+T-11 (essai 2) - Fin de l'incident : remise des commandes - 2026-12-20 23:17:00 CET
+INSERT 0 30000
+TRUNCATE TABLE
+ lignes_commande 
+-----------------
+          150000
+(1 row)
+

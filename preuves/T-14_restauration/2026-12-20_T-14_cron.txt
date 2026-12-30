@@ -1,0 +1,1 @@
+30 12 * * * /home/olive/CULINOVA/culinova-mspr-lab-distribution-v1/tp-l2-olive/sauvegarde.sh >> /home/olive/sauvegardes/cron.log 2>&1

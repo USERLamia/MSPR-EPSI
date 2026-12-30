@@ -1,0 +1,5 @@
+Controles notice §5 - 2026-12-19 23:25:09 CET
+API : 200
+MinIO : 200
+Keycloak : 200
+API protegee : 401

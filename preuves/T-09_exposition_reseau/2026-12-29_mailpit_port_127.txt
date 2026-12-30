@@ -1,0 +1,4 @@
+mar. 29 déc. 2026 15:26:15 CET
+8:      - "127.0.0.1:8025:8025"
+NAME                          IMAGE                     COMMAND      SERVICE   CREATED         STATUS                   PORTS
+culinova-mspr-lab-mailpit-1   axllent/mailpit:v1.21.0   "/mailpit"   mailpit   5 minutes ago   Up 5 minutes (healthy)   1025/tcp, 1110/tcp, 127.0.0.1:8025->8025/tcp

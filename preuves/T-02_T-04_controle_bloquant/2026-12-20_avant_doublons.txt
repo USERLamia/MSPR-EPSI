@@ -1,0 +1,14 @@
+Etat AVANT - unicite de product_master_id - 2026-12-20 15:10:45 CET
+ nb_fiches | nb_identifiants_differents 
+-----------+----------------------------
+     10000 |                       9995
+(1 row)
+
+ product_master_id | nb_fois 
+-------------------+---------
+ PM-00412          |       2
+ PM-00631          |       2
+ PM-00704          |       2
+ PM-00887          |       3
+(4 rows)
+

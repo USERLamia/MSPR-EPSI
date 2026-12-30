@@ -1,0 +1,12 @@
+T-11 - Incident simule : retrait de 20 % des commandes - 2026-12-20 22:43:34 CET
+CREATE SCHEMA
+NOTICE:  schema "tp_test" already exists, skipping
+DROP TABLE
+NOTICE:  table "lignes_retirees" does not exist, skipping
+CREATE TABLE
+INSERT 0 30000
+ lignes_restantes | lignes_mises_de_cote 
+------------------+----------------------
+           120000 |                30000
+(1 row)
+

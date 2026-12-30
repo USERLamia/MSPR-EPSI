@@ -1,0 +1,9 @@
+Test du moindre privilege - compte grafana_lecture - 2026-12-20 20:41:17 CET
+--- Lecture autorisee : table des commandes ---
+ nb_lignes_commande 
+--------------------
+             150000
+(1 row)
+
+--- Lecture interdite : table des fournisseurs ---
+ERROR:  permission denied for table sap_supplier

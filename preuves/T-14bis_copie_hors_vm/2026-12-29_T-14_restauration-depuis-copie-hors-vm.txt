@@ -1,0 +1,21 @@
+Test de restauration - 2026-12-29 14:59:29 CET
+Sauvegarde testee : /home/olive/depuis-windows/culinova_2026-12-20_160941.sql.gz
+1) Verification de l'empreinte
+/home/olive/depuis-windows/culinova_2026-12-20_160941.sql.gz: OK
+2) Demarrage d'un PostgreSQL vide et separe (restore-test)
+3) Restauration
+   Duree de la restauration : 17 s - erreurs : 0
+4) Comparaison table par table (nombre de lignes)
+   Tables comparees : 13
+12d11
+< tp_test.lignes_retirees|0
+   RESULTAT : DIFFERENCES TROUVEES - restauration NON conforme
+5) Nettoyage du conteneur de test
+
+--- Analyse (Olive, 29/12/2026) ---
+Sauvegarde testee : copie revenue de Windows (hors VM), empreinte du 20/12 identique.
+Seule difference : tp_test.lignes_retirees (0 ligne), table de test creee pour T-11
+APRES la sauvegarde de 16:09 le 20/12. Elle n'existe donc pas dans la sauvegarde.
+Les 12 tables de la sauvegarde ont le meme nombre de lignes que la base.
+Conclusion : restauration depuis la copie hors VM complete (17 s, 0 erreur, RTO 4 h).
+Amelioration notee : exclure le schema tp_test de la comparaison du script.

@@ -1,0 +1,8 @@
+T-11 (essai 2, routage corrige) - Incident simule : retrait de 20 % des commandes - 2026-12-20 22:59:02 CET
+TRUNCATE TABLE
+INSERT 0 30000
+ lignes_restantes | lignes_mises_de_cote 
+------------------+----------------------
+           120000 |                30000
+(1 row)
+

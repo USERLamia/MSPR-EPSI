@@ -1,0 +1,11 @@
+Test de restauration - 2026-12-20 16:25:54 CET
+Sauvegarde testee : /home/olive/sauvegardes/culinova_2026-12-20_160941.sql.gz
+1) Verification de l'empreinte
+/home/olive/sauvegardes/culinova_2026-12-20_160941.sql.gz: OK
+2) Demarrage d'un PostgreSQL vide et separe (restore-test)
+3) Restauration
+   Duree de la restauration : 9 s - erreurs : 0
+4) Comparaison table par table (nombre de lignes)
+   Tables comparees : 12
+   RESULTAT : 0 difference - restauration conforme
+5) Nettoyage du conteneur de test

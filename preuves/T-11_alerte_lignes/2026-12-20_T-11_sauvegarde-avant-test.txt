@@ -1,0 +1,5 @@
+Sauvegarde PostgreSQL - 2026-12-20 22:42:41 CET
+Fichier   : /home/olive/sauvegardes/culinova_2026-12-20_224241.sql.gz
+Taille    : 16M
+Duree     : 23 s
+Empreinte : cd7be8c99e98cbdf480a110581cd600448d735c5619e54b1ba20dca126e4d174
