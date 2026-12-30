@@ -1,0 +1,27 @@
+T-09 - configuration des ports - 2026-12-30 vers 14:30 CET - deuxieme VM du labo
+$ docker compose --profile "*" config | grep -E "host_ip|published"
+        host_ip: 127.0.0.1
+        published: "8000"
+        host_ip: 127.0.0.1
+        published: "3000"
+        host_ip: 127.0.0.1
+        published: "8080"
+        host_ip: 127.0.0.1
+        published: "3100"
+        host_ip: 127.0.0.1
+        published: "8025"
+        host_ip: 127.0.0.1
+        published: "3001"
+        host_ip: 127.0.0.1
+        published: "9000"
+        host_ip: 127.0.0.1
+        published: "9001"
+        host_ip: 127.0.0.1
+        published: "8200"
+        host_ip: 127.0.0.1
+        published: "5432"
+        host_ip: 127.0.0.1
+        published: "4200"
+        host_ip: 127.0.0.1
+        published: "9090"
+Resultat : 12 ports publies, tous sur 127.0.0.1 (OpenBao 8200 compris).
